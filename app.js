@@ -103,6 +103,7 @@ const priorityButtons = ["Revisar barreira","Completar vistoria","Vistoria compl
 function draw(data) {
   display = data;
   fieldIndex = {findings:Field.findings(data),history:history(data.records),queue:queue(data.records)};
+  el("known-points").replaceChildren(...fieldIndex.queue.map(item => new Option(item.point,item.point)));
   updateComparison(data.records);
   drawSelection();
 }
@@ -211,6 +212,20 @@ el("gps").onclick = () => {
     el("gps").disabled = false;status.textContent="Posição indisponível. Você pode digitar latitude e longitude.";
   },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
 };
+function visitProgress() {
+  const fields = parts.map(name => el("visit").elements[name]);
+  const missing = fields.filter(field => field.value === states[0]);
+  const barriers = fields.filter(field => field.value === states[2]).length;
+  el("visit-meter").value = fields.length - missing.length;
+  el("visit-count").textContent = (fields.length - missing.length) + " de " + fields.length +
+    " trechos vistoriados · " + barriers + (barriers === 1 ? " barreira" : " barreiras");
+  el("next-part").hidden = !missing.length;
+  return missing;
+}
+el("parts").addEventListener("change",visitProgress);
+el("next-part").onclick = () => visitProgress()[0]?.focus();
+window.addEventListener("pageshow",visitProgress);
+visitProgress();
 el("date").value=today();
 el("visit").onsubmit=e=>{e.preventDefault();try{
   const r={recordedAt:new Date().toISOString(),point:el("point").value.trim(),date:el("date").value,note:el("note").value.trim()};

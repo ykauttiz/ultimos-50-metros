@@ -78,6 +78,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         page.keyboard.press("Enter")
         assert page.evaluate("location.hash === document.querySelector('.skip').hash")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator("#visit-count")).to_contain_text("0 de 3")
+        page.locator("#next-part").click()
+        expect(page.locator("#parts select").first).to_be_focused()
+        page.locator("#parts select").first.select_option("Barreira observada")
+        expect(page.locator("#visit-count")).to_contain_text("1 de 3 trechos vistoriados · 1 barreira")
+        page.locator("#parts select").first.select_option("Sem vistoria")
         page.get_by_text("Localização opcional do ponto",exact=True).click()
         # Falha de permissão sintética: não sobrescreve campos e permite tentar de novo.
         page.evaluate("""() => {

@@ -12,6 +12,8 @@
 
 [![Fila de prioridades e histórico de vistorias](assets/demonstracao.webp)](https://ykauttiz.github.io/ultimos-50-metros/)
 
+O formulário sugere nomes de pontos do histórico aberto. O indicador de progresso conta trechos vistoriados e barreiras separadamente. **Ir ao próximo trecho** destaca o primeiro campo sem vistoria, sem alterar a avaliação.
+
 ## Como ler a fila
 
 | Trechos na última vistoria do ponto | Prioridade |

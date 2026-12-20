@@ -98,3 +98,17 @@ section[id], h2[id] { scroll-margin-top:1rem }
   :root[data-theme="dark"] .skip:focus { background: var(--ink); color: var(--surface) }
 
 }
+
+.visit-progress {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0;font-size:.88rem}
+.visit-progress progress {width:100%;height:.65rem;accent-color:var(--accent)}
+.visit-progress button {font-size:.88rem;padding:.45rem .85rem}
+.visit-progress [hidden] {display:none}
+#parts label:has(option:nth-child(3):checked) {box-shadow:inset 4px 0 #dc9143}
+#parts label:has(option:nth-child(2):checked) {box-shadow:inset 4px 0 #38ad94}
+@media(prefers-reduced-motion:no-preference) {
+ .route-art i {animation:waypoint .55s ease-out both}
+ .route-art i:nth-child(2){animation-delay:.18s}
+ .route-art i:nth-child(3){animation-delay:.36s}
+ @keyframes waypoint {from{scale:.4;opacity:0} 65%{scale:1.4}}
+ #parts label {transition:box-shadow .22s}
+}
