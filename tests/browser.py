@@ -83,6 +83,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         expect(page.locator("#parts select").first).to_be_focused()
         page.locator("#parts select").first.select_option("Barreira observada")
         expect(page.locator("#visit-count")).to_contain_text("1 de 3 trechos vistoriados · 1 barreira")
+        expect(page.locator(".stops circle").first).to_have_attribute("data-state","2")
         page.locator("#parts select").first.select_option("Sem vistoria")
         page.get_by_text("Localização opcional do ponto",exact=True).click()
         # Falha de permissão sintética: não sobrescreve campos e permite tentar de novo.

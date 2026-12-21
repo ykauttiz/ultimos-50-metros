@@ -214,6 +214,9 @@ el("gps").onclick = () => {
 };
 function visitProgress() {
   const fields = parts.map(name => el("visit").elements[name]);
+  document.querySelectorAll(".stops circle").forEach((point,index) => {
+    point.dataset.state = String(fields[index].selectedIndex);
+  });
   const missing = fields.filter(field => field.value === states[0]);
   const barriers = fields.filter(field => field.value === states[2]).length;
   el("visit-meter").value = fields.length - missing.length;

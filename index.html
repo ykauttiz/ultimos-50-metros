@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Últimos 50 Metros</title><meta name="description" content="Registre a calçada, a travessia e o embarque de um ponto de ônibus e consulte o histórico na próxima vistoria. Os dados ficam no seu navegador.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14483a"><link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=33ebf81e8a94">
+<link rel="stylesheet" href="style.css?v=8b0f971e2496">
 <body><a class="skip" href="#principal">Ir para a vistoria</a><header><b>Últimos 50 Metros</b><a href="https://github.com/ykauttiz/ultimos-50-metros">Código e guia ↗</a><label class="appearance">Tema
   <select id="appearance" aria-label="Tema da interface">
     <option value="system">Sistema</option>
@@ -29,7 +29,36 @@
   apply();
 })();
 </script>
-</header><main id="principal"><section class="hero"><small>Caderno de campo</small><h1>Últimos 50 Metros</h1><p>Acompanhe a calçada, a travessia e o embarque — da primeira barreira à verificação em campo.</p><div class="route-art" aria-hidden="true"><i></i><i></i><i></i></div></section>
+</header><main id="principal"><section class="hero"><small>Caderno de campo</small><h1>Últimos 50 Metros</h1><p>Acompanhe a calçada, a travessia e o embarque — da primeira barreira à verificação em campo.</p><div class="scene map-model" aria-hidden="true">
+<svg viewBox="0 0 460 320" fill="none">
+ <defs>
+  <pattern id="street-grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 18 0 36 10 18 20Z" stroke="#91e4be" stroke-opacity=".14"/></pattern>
+  <g id="building">
+    <path d="M0 0 47 -25 96 1 49 26Z" fill="#77b6a0"/>
+    <path d="M0 0 49 26V80L0 54Z" fill="#356d63"/>
+    <path d="M49 26 96 1V55L49 80Z" fill="#21453f"/>
+    <path d="M12 19 38 33M12 33 38 47M12 47 38 61" stroke="#a0d8c1" stroke-width="5" stroke-dasharray="5 5"/>
+  </g>
+  <g id="tree"><path d="M0 0V-24" stroke="#14392c" stroke-width="4"/><ellipse cy="-29" rx="11" ry="19" fill="#97d081"/><path d="M0 -48Q22 -23 0 -10" fill="#548e63"/></g>
+ </defs>
+ <path d="M-55 0H500V340H-55Z" fill="url(#street-grid)"/>
+ <path d="M12 175 223 63 450 177V191L235 306 12 190Z" fill="#12342e"/>
+ <path d="M12 175 223 63 450 177 235 292Z" fill="#47856e"/>
+ <path d="M91 215 310 107 377 140 162 254Z" fill="#183e38"/>
+ <path d="M129 235 344 123" stroke="#d9ece0" stroke-dasharray="10 9" stroke-width="2"/>
+ <path d="M184 175 251 209M193 170 260 204M202 165 269 199M211 160 278 194" stroke="#ddf2df" stroke-width="5"/>
+ <g class="blocks"><use href="#building" x="147" y="53"/><use href="#building" x="75" y="91"/>
+ <use href="#tree" x="54" y="168"/><use href="#tree" x="262" y="111"/><use href="#tree" x="369" y="192"/><use href="#tree" x="398" y="179"/></g>
+ <g stroke="#143731" stroke-width="4"><path d="M296 193V141L341 119V170M296 166 340 144"/>
+ <path d="M276 140 324 115 350 127 301 153Z" fill="#ffcf6f"/></g>
+ <path d="M82 190 163 148 276 206 325 181" stroke="#122e26" stroke-width="10" stroke-linejoin="round"/>
+ <path class="route-line" d="M82 190 163 148 276 206 325 181" stroke="#ffda78" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
+ <g class="stops" stroke="#fff8cf" stroke-width="4" fill="#193f32">
+  <circle cx="82" cy="190" r="8"/><circle cx="225" cy="180" r="8"/><circle cx="325" cy="181" r="8"/>
+ </g>
+ <g class="map-pin"><path d="M325 171Q296 142 296 124A29 29 0 1 1 354 124Q354 142 325 171" fill="#ffcf6f"/>
+ <rect x="314" y="111" width="22" height="24" rx="5" fill="#163830"/><path d="M317 117H333V125H317Z" fill="#ffebad"/><path d="M318 130H321M329 130H332" stroke="#ffebad" stroke-width="3"/></g>
+</svg></div></section>
  <nav class="route-nav" aria-label="Seções do caderno"><a href="#registrar">Registrar vistoria</a><a href="#acompanhar">Ocorrências</a><a href="#historico">Vistorias</a><a href="https://ykauttiz.github.io/contratempo/portfolio/">Portfólio ↗</a></nav>
  <div class="field-layout"><section class="entry" id="registrar"><h2>Registrar vistoria</h2>
 <button id="offline" hidden>Preparar uso sem internet</button><p id="offline-status" role="status"></p><p id="origin"></p><p id="summary"></p><form id="visit"><label>Ponto<input required id="point" list="known-points" maxlength="120" placeholder="Ex. Praça das Flores · sentido centro"></label>
@@ -39,4 +68,4 @@
 <details><summary>Localização opcional do ponto</summary><p>Use a posição do aparelho no ponto ou digite as coordenadas.</p><button type="button" id="gps">Usar posição do aparelho</button><p role="status" id="gps-status"></p><label>Latitude<input id="lat" type="number" min="-90" max="90" step="any"></label><label>Longitude<input id="lon" type="number" min="-180" max="180" step="any"></label></details><label>Foto opcional do trecho<input id="visit-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p>Fotografe a barreira e evite rostos e placas. A cópia reduzida fica no backup local. Confira antes de salvar.</p><img id="photo-preview" alt="Prévia da foto da vistoria" hidden><p id="photo-status" role="status"></p><label>Observação<textarea id="note" maxlength="600"></textarea></label><button>Salvar vistoria</button></form></section><section class="records" id="acompanhar"><h2>Acompanhamento</h2>
 <button id="demo">Ver exemplo fictício</button> <button id="export">Exportar histórico JSON</button><label>Restaurar histórico JSON<input type="file" accept=".json,application/json" id="restore"></label>
 <p>A lista prioriza barreiras e trechos sem vistoria. Cada linha mostra a observação mais recente daquele ponto.</p>
-<button id="confirm" hidden>Confirmar restauração</button><label>Buscar ponto ou sentido<input id="search" type="search"></label><section><h2>Ocorrências por trecho</h2><p>Uma nova vistoria mantém a barreira em acompanhamento. Registre a correção e depois o resultado da verificação em campo.</p><label>Etapa<select id="state"><option value="">Todas</option><option>Aberta</option><option>A verificar</option><option>Verificada</option></select></label><div id="cases"></div><button id="moreCases" hidden>Mais ocorrências</button></section><h2 id="historico">Vistorias</h2><div id="priorities" role="group" aria-label="Filtrar vistorias por prioridade"></div><p id="priority-summary" role="status"></p><details><summary>Comparar as duas últimas vistorias de um ponto</summary><label>Ponto da comparação<select id="compare-point"></select></label><div id="visit-comparison" aria-live="polite"></div></details><label>Exibição<select id="mode"><option value="queue">Fila atual por ponto</option><option value="history">Histórico por data</option></select></label><div class="results" role="region" aria-label="Resultados" tabindex="0"><table><thead><tr><th>Ponto</th><th>Data</th><th>Prioridade</th><th>Calçada</th><th>Travessia</th><th>Embarque</th><th>Observação</th></tr></thead><tbody id="rows"></tbody></table></div><details id="map-panel"><summary>Mapa dos pontos da seleção</summary><p>Mapa local de coordenadas, com norte para cima. Os pontos acompanham os filtros da tabela.</p><canvas id="point-map" width="680" height="310" aria-hidden="true"></canvas><label>Destacar ponto<select id="map-point"></select></label><p id="map-info" role="status"></p></details><button id="csv-visits">Baixar seleção em CSV</button> <button id="print-visits">Imprimir seleção</button> <button id="geo">Exportar vistorias da seleção em GeoJSON</button> <button id="more" hidden>Mais vistorias</button><p>Registre observações do local, evitando nomes e dados pessoais. Uma vistoria descreve as condições observadas naquele dia.</p><p role="status" id="message"></p></section></div></main><section id="visit-sheet" aria-label="Relatório de vistorias"></section><script src="core.js?v=12f82e18f49d"></script><script src="field.js?v=ec3cd81f1ba6"></script><script src="app.js?v=9063fd9f6070"></script></body></html>
+<button id="confirm" hidden>Confirmar restauração</button><label>Buscar ponto ou sentido<input id="search" type="search"></label><section><h2>Ocorrências por trecho</h2><p>Uma nova vistoria mantém a barreira em acompanhamento. Registre a correção e depois o resultado da verificação em campo.</p><label>Etapa<select id="state"><option value="">Todas</option><option>Aberta</option><option>A verificar</option><option>Verificada</option></select></label><div id="cases"></div><button id="moreCases" hidden>Mais ocorrências</button></section><h2 id="historico">Vistorias</h2><div id="priorities" role="group" aria-label="Filtrar vistorias por prioridade"></div><p id="priority-summary" role="status"></p><details><summary>Comparar as duas últimas vistorias de um ponto</summary><label>Ponto da comparação<select id="compare-point"></select></label><div id="visit-comparison" aria-live="polite"></div></details><label>Exibição<select id="mode"><option value="queue">Fila atual por ponto</option><option value="history">Histórico por data</option></select></label><div class="results" role="region" aria-label="Resultados" tabindex="0"><table><thead><tr><th>Ponto</th><th>Data</th><th>Prioridade</th><th>Calçada</th><th>Travessia</th><th>Embarque</th><th>Observação</th></tr></thead><tbody id="rows"></tbody></table></div><details id="map-panel"><summary>Mapa dos pontos da seleção</summary><p>Mapa local de coordenadas, com norte para cima. Os pontos acompanham os filtros da tabela.</p><canvas id="point-map" width="680" height="310" aria-hidden="true"></canvas><label>Destacar ponto<select id="map-point"></select></label><p id="map-info" role="status"></p></details><button id="csv-visits">Baixar seleção em CSV</button> <button id="print-visits">Imprimir seleção</button> <button id="geo">Exportar vistorias da seleção em GeoJSON</button> <button id="more" hidden>Mais vistorias</button><p>Registre observações do local, evitando nomes e dados pessoais. Uma vistoria descreve as condições observadas naquele dia.</p><p role="status" id="message"></p></section></div></main><section id="visit-sheet" aria-label="Relatório de vistorias"></section><script src="core.js?v=12f82e18f49d"></script><script src="field.js?v=ec3cd81f1ba6"></script><script src="app.js?v=f10664ecb045"></script></body></html>
